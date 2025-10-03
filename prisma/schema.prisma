@@ -1,0 +1,27 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Products {
+  id Int @default(autoincrement()) @id
+  title String
+  price Float
+  orders Orders[]
+
+  @@map("products")
+}
+
+
+model Orders {
+  id Int @default(autoincrement()) @id
+  product Products @relation(fields: [productId],references: [id])
+  productId Int
+
+  @@map("orders")
+}
